@@ -1,19 +1,39 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="system">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>金融機関コード検索（全銀コード）</title>
 <meta name="description" content="金融機関コード・支店コードの正引き／逆引き検索。全銀協データ（zengin-code/source-data）に基づく静的サイト。">
-<link rel="stylesheet" href="style.css">
+<script>
+/* suite theme: apply the stored theme before first paint (see DESIGN.md) */
+(function(){var t='system';try{t=localStorage.getItem('suite-theme')||'system';}catch(e){}
+if(['light','dark','system'].indexOf(t)<0)t='system';
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<link rel="stylesheet" href="theme/suite.css">
 </head>
 <body>
-<header>
-  <h1>金融機関コード検索</h1>
-  <p class="sub">金融機関・支店の正引き／逆引き検索（全銀コード）</p>
+<header class="suite-header">
+  <div class="suite-brand">行政データツール</div>
+  <div class="theme-toggle" role="group" aria-label="表示テーマ">
+    <button type="button" data-theme-set="light" aria-pressed="false">ライト</button>
+    <button type="button" data-theme-set="dark" aria-pressed="false">ダーク</button>
+    <button type="button" data-theme-set="system" aria-pressed="true">自動</button>
+  </div>
 </header>
+<nav class="suite-nav" aria-label="ツール一覧">
+  <a href="https://toyfer.github.io/zengin-search/" aria-current="page">全銀コード検索</a>
+  <a href="https://toyfer.github.io/postal-search/">郵便番号検索</a>
+  <a href="https://toyfer.github.io/abr-address-normalizer/">住所正規化</a>
+</nav>
+
+<h1 class="page-title">金融機関コード検索</h1>
+<p class="lead">金融機関・支店の正引き／逆引き検索（全銀コード）</p>
 
 <main>
+  <div class="card">
   <div class="tabs" role="tablist">
     <button id="tab-forward" class="tab active" role="tab">名称から検索（正引き）</button>
     <button id="tab-reverse" class="tab" role="tab">コードから検索（逆引き）</button>
@@ -47,18 +67,32 @@
       <button id="clear-bank-r" type="button">選択を解除</button>
     </div>
   </section>
+  </div>
 
-  <p id="status" class="status"></p>
+  <p id="status" class="status" aria-live="polite"></p>
   <div id="results"></div>
 </main>
 
-<footer>
+<footer class="suite-footer">
   <p>データ出典：<a href="https://github.com/zengin-code/source-data">zengin-code/source-data</a>（全国銀行協会の公表データに基づく）
   ／ データ時点：<span id="data-date">読み込み中…</span></p>
   <p class="note">本サイトは非公式の検索ツールです。正式なコードは各金融機関または全国銀行協会でご確認ください。</p>
+  <p class="note">同じスイートのツール：<a href="https://toyfer.github.io/postal-search/">郵便番号検索</a>／<a href="https://toyfer.github.io/abr-address-normalizer/">住所正規化</a></p>
 </footer>
 
-<div id="toast" class="toast hidden">コピーしました</div>
+<div id="toast" class="toast hidden" role="status">コピーしました</div>
+<script>
+/* suite theme toggle (vendored snippet — canonical text in DESIGN.md) */
+(function(){var KEY='suite-theme';var root=document.documentElement;
+function apply(t){if(['light','dark','system'].indexOf(t)<0)t='system';
+root.setAttribute('data-theme',t);try{localStorage.setItem(KEY,t);}catch(e){}
+document.querySelectorAll('[data-theme-set]').forEach(function(b){
+b.setAttribute('aria-pressed',b.getAttribute('data-theme-set')===t?'true':'false');});}
+var cur='system';try{cur=localStorage.getItem(KEY)||'system';}catch(e){}
+apply(cur);
+document.querySelectorAll('[data-theme-set]').forEach(function(b){
+b.addEventListener('click',function(){apply(b.getAttribute('data-theme-set'));});});})();
+</script>
 <script src="app.js"></script>
 </body>
 </html>
