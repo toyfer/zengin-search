@@ -1,0 +1,89 @@
+:root {
+  --fg: #1a1a1a;
+  --muted: #666;
+  --line: #d8d8d8;
+  --accent: #0b5cad;
+  --accent-bg: #eef4fb;
+  --chip-bg: #f2f2f2;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 880px;
+  padding: 16px;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  color: var(--fg);
+  line-height: 1.5;
+}
+header h1 { font-size: 1.5rem; margin: 8px 0 0; }
+header .sub { color: var(--muted); margin: 2px 0 16px; font-size: .9rem; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tab {
+  flex: 1;
+  padding: 10px 8px;
+  font-size: 1rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.tab.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+
+.field { margin-bottom: 14px; }
+.field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.hint { color: var(--muted); font-size: .82rem; margin: 4px 0 0; }
+
+.selected {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 8px 12px; margin-bottom: 14px;
+}
+.selected button { margin-left: auto; }
+.hidden { display: none !important; }
+
+.status { color: var(--muted); min-height: 1.4em; font-size: .9rem; }
+
+table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+caption { text-align: left; font-weight: 600; padding: 6px 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: middle; }
+th { font-size: .82rem; color: var(--muted); }
+td.code, th.code { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td .kana { color: var(--muted); font-size: .82rem; display: block; }
+
+button.copy, button.list {
+  border: 1px solid var(--line);
+  background: var(--chip-bg);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: .82rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button.copy:active, button.list:active { background: var(--accent-bg); }
+.actions { white-space: nowrap; }
+
+footer { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 12px; color: var(--muted); font-size: .82rem; }
+footer .note { margin-top: 4px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: #333; color: #fff; padding: 8px 16px; border-radius: 20px;
+  font-size: .9rem; z-index: 10;
+}
+
+@media (max-width: 560px) {
+  body { padding: 10px; }
+  th.hide-s, td.hide-s { display: none; }
+  button.copy, button.list { padding: 6px; font-size: .78rem; }
+}

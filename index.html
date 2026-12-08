@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金融機関コード検索（全銀コード）</title>
+<meta name="description" content="金融機関コード・支店コードの正引き／逆引き検索。全銀協データ（zengin-code/source-data）に基づく静的サイト。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>金融機関コード検索</h1>
+  <p class="sub">金融機関・支店の正引き／逆引き検索（全銀コード）</p>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button id="tab-forward" class="tab active" role="tab">名称から検索（正引き）</button>
+    <button id="tab-reverse" class="tab" role="tab">コードから検索（逆引き）</button>
+  </div>
+
+  <section id="panel-forward">
+    <div class="field">
+      <label for="bank-query">金融機関名</label>
+      <input id="bank-query" type="text" placeholder="例：七十七、みずほ、シチジユウ" autocomplete="off">
+      <p class="hint">銀行名だけでも検索できます。漢字・カナ・ひらがな・ローマ字、部分一致OK。</p>
+    </div>
+    <div class="field">
+      <label for="branch-query">支店名（任意）</label>
+      <input id="branch-query" type="text" placeholder="例：本店、仙台" autocomplete="off">
+      <p class="hint">支店名まで入力すれば絞り込みます。金融機関名が空なら全金融機関から探します。</p>
+    </div>
+    <div id="selected-bank" class="selected hidden">
+      <span id="selected-bank-label"></span>
+      <button id="clear-bank" type="button">選択を解除</button>
+    </div>
+  </section>
+
+  <section id="panel-reverse" class="hidden">
+    <div class="field">
+      <label for="code-query">コード</label>
+      <input id="code-query" type="text" inputmode="numeric" placeholder="例：0125 ／ 0125100" autocomplete="off">
+      <p class="hint">金融機関コード4桁、または金融機関コード＋支店コードの7桁を入力してください。金融機関を選択中なら支店コード3桁でも検索できます。</p>
+    </div>
+    <div id="selected-bank-r" class="selected hidden">
+      <span id="selected-bank-label-r"></span>
+      <button id="clear-bank-r" type="button">選択を解除</button>
+    </div>
+  </section>
+
+  <p id="status" class="status"></p>
+  <div id="results"></div>
+</main>
+
+<footer>
+  <p>データ出典：<a href="https://github.com/zengin-code/source-data">zengin-code/source-data</a>（全国銀行協会の公表データに基づく）
+  ／ データ時点：<span id="data-date">読み込み中…</span></p>
+  <p class="note">本サイトは非公式の検索ツールです。正式なコードは各金融機関または全国銀行協会でご確認ください。</p>
+</footer>
+
+<div id="toast" class="toast hidden">コピーしました</div>
+<script src="app.js"></script>
+</body>
+</html>

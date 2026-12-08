@@ -1,0 +1,37 @@
+{
+  "002":{
+    "code":"002",
+    "name":"佐野南",
+    "kana":"サノミナミ",
+    "hira":"さのみなみ",
+    "roma":"sanominami"
+  },
+  "005":{
+    "code":"005",
+    "name":"佐野中央",
+    "kana":"サノチユウオウ",
+    "hira":"さのちゆうおう",
+    "roma":"sanochiyuuou"
+  },
+  "011":{
+    "code":"011",
+    "name":"田沼",
+    "kana":"タヌマ",
+    "hira":"たぬま",
+    "roma":"tanuma"
+  },
+  "016":{
+    "code":"016",
+    "name":"葛生",
+    "kana":"クズウ",
+    "hira":"くずう",
+    "roma":"kuzuu"
+  },
+  "100":{
+    "code":"100",
+    "name":"本店",
+    "kana":"ホンテン",
+    "hira":"ほんてん",
+    "roma":"honten"
+  }
+}
