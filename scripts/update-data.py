@@ -31,7 +31,9 @@ def main():
     if os.path.isdir(os.path.join(SRC, ".git")):
         run("git", "-C", SRC, "pull", "--ff-only")
     else:
-        if os.path.exists(SRC):
+        if os.path.islink(SRC):
+            os.unlink(SRC)
+        elif os.path.exists(SRC):
             shutil.rmtree(SRC)
         run("git", "clone", "--depth", "1", REPO, SRC)
 
