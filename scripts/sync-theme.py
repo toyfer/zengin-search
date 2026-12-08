@@ -5,16 +5,22 @@ Canonical source: theme/suite.css in THIS repository (toyfer/zengin-search).
 Every vendored copy (e.g. postal-search/suite.css) is the canonical file
 with ONE extra first line:
 
-    /* VENDORED COPY — canonical: toyfer/zengin-search theme/suite.css vX.Y.Z — do not edit here */
+    /* VENDORED COPY — canonical: toyfer/zengin-search theme/suite.css vX.Y.Z sha256:xxxxxxxx — do not edit here */
+
+The header carries the first 16 hex chars of the canonical file's SHA-256,
+so drift (or a copy synced from a different canonical) is visible at a
+glance and verified by `check`.
 
 Usage:
     python3 scripts/sync-theme.py check <copy-path> [<copy-path> ...]
     python3 scripts/sync-theme.py write <copy-path> [<copy-path> ...]
 
-`check` strips the VENDORED COPY line (if present) and compares the rest
-byte-for-byte with the canonical file. Exit code 0 = all copies in sync.
-See DESIGN.md for the vendoring rules.
+The mode is argv[1] and must be exactly "check" or "write"; target paths
+are never scanned for mode keywords. `check` verifies the header line
+(when present) and compares the rest byte-for-byte with the canonical
+file. Exit code 0 = all copies in sync. See DESIGN.md for the rules.
 """
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -33,10 +39,14 @@ def version_of(data: bytes) -> str:
     return m.group(1).decode() if m else "0.0.0"
 
 
-def header_line(version: str) -> bytes:
+def digest_of(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()[:16]
+
+
+def header_line(version: str, digest: str) -> bytes:
     return (
         "/* VENDORED COPY — canonical: toyfer/zengin-search "
-        f"theme/suite.css v{version} — do not edit here; "
+        f"theme/suite.css v{version} sha256:{digest} — do not edit here; "
         "edit the canonical and re-sync. */\n"
     ).encode("utf-8")
 
@@ -55,20 +65,29 @@ def main(argv):
     mode, targets = argv[1], [Path(p) for p in argv[2:]]
     canon = canonical_bytes()
     ver = version_of(canon)
+    digest = digest_of(canon)
+    expected_header = header_line(ver, digest)
     rc = 0
     for t in targets:
         if mode == "write":
             t.parent.mkdir(parents=True, exist_ok=True)
-            t.write_bytes(header_line(ver) + canon)
-            print(f"WROTE  {t} (suite.css v{ver})")
+            t.write_bytes(expected_header + canon)
+            print(f"WROTE  {t} (suite.css v{ver} sha256:{digest})")
         else:  # check
             if not t.exists():
                 print(f"MISSING {t}")
                 rc = 1
-            elif strip_header(t.read_bytes()) == canon:
-                print(f"OK      {t} (suite.css v{ver})")
+                continue
+            data = t.read_bytes()
+            header_ok = (
+                data.split(b"\n", 1)[0] + b"\n" == expected_header
+                if data.startswith(HEADER_PREFIX.encode("utf-8"))
+                else True  # headerless copy (e.g. the canonical itself): body-only check
+            )
+            if header_ok and strip_header(data) == canon:
+                print(f"OK      {t} (suite.css v{ver} sha256:{digest})")
             else:
-                print(f"DRIFT   {t} differs from canonical theme/suite.css v{ver}")
+                print(f"DRIFT   {t} differs from canonical theme/suite.css v{ver} sha256:{digest}")
                 rc = 1
     return rc
 

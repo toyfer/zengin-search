@@ -11,7 +11,7 @@
 | 全銀コード検索 | toyfer/zengin-search | https://toyfer.github.io/zengin-search/ | 正典 `theme/suite.css` を直接リンク |
 | 郵便番号検索 | toyfer/postal-search | https://toyfer.github.io/postal-search/ | `suite.css` を vendor コピー（+自前 `style.css` は無レイヤー） |
 | 住所正規化 | toyfer/abr-address-normalizer | https://toyfer.github.io/abr-address-normalizer/ | 単一HTMLのため、トークンとコンポーネントをインライン展開（後述の対応表で整合） |
-| 新しいタブ（ランチャー） | toyfer/newtab | （別担当が構築中） | 同じトークンに準拠 |
+| 新しいタブ（ランチャー） | toyfer/newtab | https://toyfer.github.io/newtab/ | 同じトークンに準拠（第4のサーフェス。スイート・ナビには含めない） |
 
 方針：ツールは別リポジトリ・別ホストのまま統合しない（モノリス SPA 化しない）。
 見た目と操作感だけを揃える。
