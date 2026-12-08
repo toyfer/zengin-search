@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 全銀コード検索 | toyfer/zengin-search | https://toyfer.github.io/zengin-search/ | 正典 `theme/suite.css` を直接リンク |
 | 郵便番号検索 | toyfer/postal-search | https://toyfer.github.io/postal-search/ | `suite.css` を vendor コピー（+自前 `style.css` は無レイヤー） |
-| 住所正規化 | toyfer/abr-address-normalizer | https://toyfer.github.io/abr-address-normalizer/ | 単一HTMLのため、トークンとコンポーネントをインライン展開（後述の対応表で整合） |
+| 住所正規化 | toyfer/abr-address-normalizer | https://toyfer.github.io/abr-address-normalizer/ | 単一HTMLのため、トークンとコンポーネントをインライン展開（後述の対応表で整合）。**適用済み**（abr-address-normalizer PR #1 で suite.css v1.0.1 をインライン展開、テーマキーは `suite-theme` へ移行・旧 `abr-theme` は fallback 読み） |
 | 新しいタブ（ランチャー） | toyfer/newtab | https://toyfer.github.io/newtab/ | 同じトークンに準拠（第4のサーフェス。スイート・ナビには含めない） |
 
 方針：ツールは別リポジトリ・別ホストのまま統合しない（モノリス SPA 化しない）。
