@@ -70,6 +70,10 @@ def main(argv):
     rc = 0
     for t in targets:
         if mode == "write":
+            if t.resolve() == CANONICAL.resolve():
+                print(f"REFUSED {t} is the canonical file itself; refusing to vendor-header it")
+                rc = 1
+                continue
             t.parent.mkdir(parents=True, exist_ok=True)
             t.write_bytes(expected_header + canon)
             print(f"WROTE  {t} (suite.css v{ver} sha256:{digest})")
