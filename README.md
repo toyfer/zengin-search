@@ -54,5 +54,19 @@ git add data/ && git commit -m "data: update" && git push
 ビルド不要の静的 HTML/CSS/JavaScript のみ（CDN・外部フォントなし）。
 長期間メンテナンスなしでも動き続けることを優先しています。
 
+## デザイン（スイート共通テーマ）
+
+本サイトは「行政データツール・スイート」の1つで、郵便番号検索・
+住所正規化とデザインを共通化しています。共通テーマ CSS の**正典**は
+このリポジトリの `theme/suite.css`、設計の正典は `DESIGN.md` です。
+他リポジトリはこのファイルの vendor コピーを同梱します（コピー先頭の
+`VENDORED COPY` ヘッダーが目印）。テーマを直すときは正典だけを編集し、
+`scripts/sync-theme.py` でコピーへ反映してください：
+
+```sh
+python3 scripts/sync-theme.py write ../postal-search/suite.css
+python3 scripts/sync-theme.py check ../postal-search/suite.css
+```
+
 本サイトは非公式ツールです。正式なコードは各金融機関または
 全国銀行協会でご確認ください。
