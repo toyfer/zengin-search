@@ -11,7 +11,7 @@
 | 全銀コード検索 | toyfer/zengin-search | https://toyfer.github.io/zengin-search/ | 正典 `theme/suite.css` を直接リンク |
 | 郵便番号検索 | toyfer/postal-search | https://toyfer.github.io/postal-search/ | `suite.css` を vendor コピー（+自前 `style.css` は無レイヤー） |
 | 住所正規化 | toyfer/abr-address-normalizer | https://toyfer.github.io/abr-address-normalizer/ | 単一HTMLのため、トークンとコンポーネントをインライン展開（後述の対応表で整合）。**適用済み**（abr-address-normalizer PR #1 で suite.css v1.0.1 をインライン展開、テーマキーは `suite-theme` へ移行・旧 `abr-theme` は fallback 読み） |
-| 新しいタブ（ランチャー） | toyfer/newtab | https://toyfer.github.io/newtab/ | 同じトークンに準拠（第4のサーフェス。スイート・ナビには含めない） |
+| 新しいタブ（newtab v2） | toyfer/newtab | https://toyfer.github.io/newtab/ | **部分準拠**：`suite.css` を vendor コピー（本体 byte-identical＋先頭1行の vendoring ヘッダー）しプリミティブ＋base をそのまま使うが、コンポーネント契約はターミナル領域で意図的に乖離（詳細は「newtab v2 の位置づけ」参照。スイート・ナビには含めない） |
 
 方針：ツールは別リポジトリ・別ホストのまま統合しない（モノリス SPA 化しない）。
 見た目と操作感だけを揃える。
@@ -19,6 +19,10 @@
 ## 制約（全ツール共通）
 
 - ビルド工程なし、CDN・フレームワーク等のランタイム依存なし（素の HTML/CSS/JS）
+  — **newtab v2 は例外**：本人の承認（2026-12-13）により、newtab に限り
+  Vite＋TypeScript のビルドを GitHub Actions でのみ行う。この離脱は意識的な
+  newtab 限定の決定であり、他のスイートツールには波及しない
+  （詳細は「newtab v2 の位置づけ」参照）
 - データは各リポジトリに同梱し、検索時に外部 API を呼ばない
 - モバイルファースト（タップ対象 44px 以上）、キーボード操作可能（可視フォーカス）
 - 長期間メンテナンスなしでも壊れないことを優先
@@ -160,6 +164,56 @@ index.html がリファレンス）。
 - 正規化エンジン（@geolonia/normalize-japanese-addresses）を CDN から
   読み込む（既存挙動の維持を優先。スイートの no-CDN 制約に対する例外として
   明記する）。
+
+## newtab v2 の位置づけ（部分準拠）
+
+newtab v2 はターミナル風ダッシュボード＋ツールボックスであり、GitHub Pages
+のみで配信する完全クライアントサイドのアプリである（外部 fetch はキーレスの
+Open-Meteo 天気のみ）。v2 の設計正本は toyfer/newtab 側の DESIGN.md であり、
+ここではスイートとの関係を中心に実態を記録する。
+
+- **ビルド**：Vite＋TypeScript で組み、ビルドと GitHub Pages へのデプロイは
+  GitHub Actions のみが行う。これはスイートの「ビルドなし」制約からの
+  意識的な離脱であり、本人の承認（2026-12-13）に基づく **newtab 限定**の
+  決定である。他のスイートツールには波及しない。
+- **初期データ**：シードリンクは入れない。初回起動はリンク0件の空状態から
+  始まり、追加・インポートへの導線を表示する。bang 定義（8件）はリンクでは
+  なく検索／コマンドの基盤として残る。
+- **操作と描画**：入力はコマンドラインに一本化し、ウィジェット／パネルは
+  表示専用とする。各ウィジェットはモダンなアクリルウィンドウ（半透明・
+  backdrop blur）の中に置かれた tmux 風ペインとして描画し、tmux 風
+  ステータスバーを備える。リンクは表示側の振る舞いとしてクリック可能である。
+- **保存**：localStorage（テーマ＝スイート共通キー `suite-theme`、表示設定、
+  レイアウト）と Dexie／IndexedDB（ブックマーク、ウィジェット／コマンド設定、
+  ファイルを Blob のまま、履歴、ユーザーコマンド）に分担する。IndexedDB は
+  スキーマ版管理と移行を持ち、バックアップは JSON＋ZIP（ファイル実体を含む）
+  で、インポートは「検証 → 現在データの自動退避 → 置換／マージの選択 →
+  適用」の手順を固定する。
+- **出荷済みフェーズ**：P1 ダッシュボード（時計／天気／リンク）、
+  P2 ターミナル（パーサー、フォールバック連鎖
+  コマンド→bang→URL→リンク絞り込み→既定検索、ゴースト補完、履歴）、
+  P3 ツールボックス（calc／date／encode／hash／json／xml／csv／regex／
+  text／diff の10コマンド）、P4 ファイルワークスペース（Blob 保存、
+  ファイル引数、ZIP 完全バックアップ、保存しない一時読み込み）、
+  P5 QuickJS ユーザーコマンド（quickjs-emscripten を Web Worker 内で実行、
+  ホスト API は args／print／panel のみ、エディタは軽量な textarea 実装で
+  Monaco は使わない）。
+
+### スイートとの関係 — 共有と乖離
+
+- **共有するもの**：プリミティブと2層トークンアーキテクチャはスイートと
+  共有する。正典 `suite.css` を vendoring ルールどおり取り込み
+  （本体は byte-identical＋冒頭に1行の vendoring ヘッダー）、プリミティブ層と
+  base をそのまま使う。その上に v2 固有の terminal semantic layer
+  （`terminal.css`）を重ねる。
+- **乖離するもの**：スイートのコンポーネント契約（44px ターゲット、DADS の
+  二重フォーカスリング、行間 1.7、12px／8px の角丸と影）は、ターミナル領域
+  では密度優先のため意図的に乖離する。一方、フォーム／設定画面の領域は
+  スイート契約に寄せ、フォーカスの可視性自体は落とさない。
+- したがって newtab v2 のスイート準拠は **部分準拠** であり、全面準拠とは
+  書かない。スイート・ナビには従来どおり含めないが、テーマは共有キー
+  `suite-theme` に統一したため、テーマ選択がスイート全体に伝わる関係は
+  v2 側から回復している。
 
 ## OSS 検討（採用／不採用と理由）
 
